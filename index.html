@@ -306,7 +306,7 @@ var inTelegram = !!(tg && (tg.initData || (tg.platform && tg.platform !== "unkno
 if (tg) { try { tg.ready(); tg.expand(); } catch(e){} }
 
 /* ---------- Состояние ---------- */
-(function(){ var q=new URLSearchParams(location.search); var bal=q.get("bal");
+(function(){ var q=new URLSearchParams(location.search); var bal=q.get("bal"); window.BAL=(bal===null||bal==="")?null:(parseInt(bal,10)||0);
   document.addEventListener("DOMContentLoaded", function(){
     var el=document.getElementById("balVal"); if(!el) return;
     if(bal!==null && bal!==""){ var r=parseInt(bal,10)||0;
@@ -479,13 +479,20 @@ function openPay(){
       '<button class="copy-btn" data-copy="' + i + '">Копировать</button></div>' +
       '<div class="details">' + esc(m.details) + '</div></div>';
   }).join("");
+  var bal = window.BAL;
+  var enough = (bal !== null && bal >= p.total);
+  var balHtml = '<div class="pay-method"><div class="pm-top"><b>💰 Твой баланс</b></div>' +
+    '<div class="details">' + (bal === null ? 'Открой магазин из бота, чтобы увидеть баланс' :
+      money(bal) + ' / ' + Math.round(bal/2) + ' грн' + (enough ? ' — хватает на этот заказ ✅' :
+      ' — не хватает ' + money(p.total - bal) + ' / ' + Math.round((p.total-bal)/2) + ' грн')) + '</div></div>';
   openSheet(
     '<h3>Оплата заказа ' + orderNum + '</h3>' +
-    '<p class="sub">' + esc(acc.name) + ' · ' + tariffLabel(state.tariff) + ' · <b style="color:var(--accent2)">' + money(p.total) + ' / ' + p.totalUah + ' грн</b><br>' +
-    'Переведи сумму по реквизитам ниже и в комментарии укажи номер заказа <b style="color:var(--text)">' + orderNum + '</b>.</p>' +
-    (placeholder ? '<div class="warn">Реквизиты ещё не вписаны: владелец, замени их в блоке CONFIG в коде страницы.</div>' : '') +
-    methods +
-    '<button class="main-btn" id="paidBtn" style="margin-top:6px">Я оплатил</button>' +
+    '<p class="sub">' + esc(acc.name) + ' · ' + tariffLabel(state.tariff) + ' · <b style="color:var(--accent2)">' + money(p.total) + ' / ' + p.totalUah + ' грн</b></p>' +
+    balHtml +
+    (enough
+      ? '<button class="main-btn" id="payBalBtn" style="margin-top:6px">💰 Оплатить с баланса</button>'
+      : '<p class="sub">Сначала пополни баланс: переведи сумму по реквизитам ниже, нажми «Я пополнил» — админ зачислит деньги, потом оплатишь с баланса.</p>' + methods +
+        '<button class="main-btn" id="paidBtn" style="margin-top:6px">Я пополнил баланс</button>') +
     '<button class="second-btn" id="backBtn">Назад к выбору срока</button>'
   );
   document.querySelectorAll("[data-copy]").forEach(function(b){
@@ -494,14 +501,15 @@ function openPay(){
     });
   });
   $("#backBtn").addEventListener("click", function(){ openRent(acc.id); });
-  $("#paidBtn").addEventListener("click", function(){ submitOrder(orderNum, p); });
+  var pb = $("#payBalBtn"); if (pb) pb.addEventListener("click", function(){ submitOrder(orderNum, p, "balance"); });
+  var pd = $("#paidBtn"); if (pd) pd.addEventListener("click", function(){ submitOrder(orderNum, p, "topup"); });
 }
 
-function submitOrder(orderNum, p){ var total = p.total;
+function submitOrder(orderNum, p, payMode){ var total = p.total;
   var acc = state.current;
   var order = {
     order: orderNum, account_id: acc.id, account: acc.name,
-    tariff: state.tariff, label: tariffLabel(state.tariff), total: total, total_uah: p.totalUah, status: "Ожидает подтверждения",
+    tariff: state.tariff, label: tariffLabel(state.tariff), pay: payMode || "topup", total: total, total_uah: p.totalUah, status: "Ожидает подтверждения",
     time: new Date().toLocaleString("ru-RU", { day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit" })
   };
   state.orders.unshift(order);
