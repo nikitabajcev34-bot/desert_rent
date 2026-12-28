@@ -192,7 +192,6 @@
       <button class="tab active" data-view="catalog">Каталог</button>
       <button class="tab" data-view="orders">Мои заказы<span class="badge" id="ordersBadge">0</span></button>
       <button class="tab" data-view="rules">Правила</button>
-      <button class="tab" data-view="setup">Подключение</button>
     </div>
   </nav>
 
@@ -202,11 +201,16 @@
     <div class="warn" id="demoNote" style="display:none">Демо-каталог: ниже аккаунты-примеры с примерными ценами и статусами. Владелец, замени их на свои в блоке CONFIG и поставь <code>demo: false</code> — эта плашка исчезнет.</div>
     <div class="tools">
       <input class="search" id="search" type="search" placeholder="Поиск: завоеватель, мифик, M416…" aria-label="Поиск по аккаунтам">
+      <div style="display:flex;gap:8px;margin:0 0 14px">
+        <a href="https://t.me/+UFxh1zCk6WwyMmUy" target="_blank" style="flex:1;text-align:center;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:12px;font-weight:800;text-decoration:none">📺 Все аккаунты</a>
+        <a href="https://t.me/+sm9JSVRjvGg1ODI6" target="_blank" style="flex:1;text-align:center;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:12px;font-weight:800;text-decoration:none">⭐ Отзывы</a>
+      </div>
       <div class="chips" id="chips">
         <button class="chip active" data-filter="all">Все</button>
         <button class="chip" data-filter="free">Свободные</button>
-        <button class="chip" data-filter="top">Завоеватель и Туз</button>
-        <button class="chip" data-filter="cheap">До 100 ₽/час</button>
+        <button class="chip" data-filter="budget">💸 Бюджетные</button>
+        <button class="chip" data-filter="mid">⭐ Средние</button>
+        <button class="chip" data-filter="lux">👑 Люкс</button>
       </div>
     </div>
     <div class="grid" id="grid"></div>
@@ -239,59 +243,6 @@
     <details><summary>Можно ли продлить аренду?</summary><div class="ans">Можно, если аккаунт не забронирован следующим клиентом. Напиши в поддержку заранее.</div></details>
   </section>
 
-  <!-- ===== Подключение (для владельца) ===== -->
-  <section class="view" id="view-setup">
-    <h2>Подключение <span>к боту</span></h2>
-    <p style="color:var(--muted);line-height:1.6;margin-top:0">Этот раздел — для владельца магазина. Клиентам он не мешает: Mini App открывается сразу на каталоге.</p>
-
-    <div class="step"><span class="dot">1</span><div>
-      <h3>Впиши свои данные</h3>
-      <p>В коде этой страницы вверху скрипта есть блок <code>CONFIG</code>: там аккаунты и цены, реквизиты оплаты и юзернейм поддержки. Сейчас стоят аккаунты-примеры — замени их на свои.</p>
-    </div></div>
-
-    <div class="step"><span class="dot">2</span><div>
-      <h3>Залей страницу бесплатно</h3>
-      <p>Mini App нужен HTTPS-адрес. Бесплатно: <b style="color:var(--text)">GitHub Pages</b>, Vercel или Netlify. Загрузи этот файл как <code>index.html</code> вместе с папкой <code>assets</code> — получишь ссылку вида <code>https://твой-ник.github.io/desert-rent/</code>.</p>
-    </div></div>
-
-    <div class="step"><span class="dot">3</span><div>
-      <h3>Привяжи к боту в BotFather</h3>
-      <ul>
-        <li>Открой <code>@BotFather</code> → <code>/mybots</code> → твой бот → <b>Bot Settings → Menu Button</b> — вставь ссылку на страницу. Кнопка «Меню» в боте будет открывать Mini App.</li>
-        <li>Или команда <code>/newapp</code> — создаст отдельную ссылку-приложение, которую можно кидать клиентам.</li>
-      </ul>
-    </div></div>
-
-    <div class="step"><span class="dot">4</span><div>
-      <h3>Принимай заказы в боте на Termux</h3>
-      <p>Когда клиент жмёт «Я оплатил», приложение отправляет заказ боту как <code>web_app_data</code>. Добавь в свой <code>bot.py</code> обработку — заказ придёт тебе сообщением:</p>
-      <pre id="pySnippet"># внутри обработки update, где msg = update["message"]
-wad = msg.get("web_app_data")
-if wad:
-    order = json.loads(wad["data"])
-    text = (
-        f"🛒 Новый заказ {order['order']}\n"
-        f"Аккаунт: {order['account']} (#{order['account_id']})\n"
-        f"Срок: {order['hours']} ч · Сумма: {order['total']} ₽\n"
-        f"Клиент: @{msg['from'].get('username', '—')} "
-        f"(id {msg['from']['id']})"
-    )
-    send_message(ADMIN_ID, text)   # уведомление тебе
-    send_message(msg["chat"]["id"],
-        "✅ Заказ принят! Проверяем оплату и пришлём данные аккаунта.")</pre>
-      <button class="ghost-btn" id="copySnippet">Скопировать код</button>
-      <p style="margin-top:10px">Важно: <code>web_app_data</code> приходит только если Mini App открыт кнопкой клавиатуры или кнопкой меню бота. Поэтому в <code>/start</code> добавь кнопку с <code>web_app: {url: "https://…"}</code>.</p>
-    </div></div>
-
-    <div class="step"><span class="dot">5</span><div>
-      <h3>Запуск в Termux</h3>
-      <ul>
-        <li><code>pkg install python</code> — один раз</li>
-        <li><code>python bot.py</code> — запуск бота</li>
-        <li>Отключи экономию батареи для Termux, иначе Android убьёт бота в фоне</li>
-      </ul>
-    </div></div>
-  </section>
 </div>
 
 <!-- ===== Шторка заказа ===== -->
@@ -306,7 +257,9 @@ if wad:
    ============================================================ */
 var CONFIG = {
   demo: false,                                // поставь false, когда впишешь свои аккаунты
-  support: "pimtiik",          // юзернейм поддержки без @
+  support: "pimtiik",
+  reviewsUrl: "https://t.me/+sm9JSVRjvGg1ODI6",
+  accountsUrl: "https://t.me/+UFxh1zCk6WwyMmUy",          // юзернейм поддержки без @
   payments: [
     { name: "🇺🇦 ПУМБ банк", details: "5355280227231832" },
     { name: "🇷🇺 Т-Банк", details: "2200702054586271" },
@@ -388,9 +341,10 @@ var EMBLEM = '<svg class="emblem" viewBox="0 0 64 64" fill="none" aria-hidden="t
 function filtered(){
   return CONFIG.accounts.filter(function(a){
     if (state.filter === "free" && a.busyMin > 0) return false;
-    if (state.filter === "top" && a.tariffs["3h"][0] < 200) return false;
-    if (state.filter === "cheap" && a.tariffs["3h"][0] > 160) return false;
-    if (state.query) {
+    if (state.filter === "budget" && a.tariffs["3h"][0] > 160) return false;
+    if (state.filter === "mid" && (a.tariffs["3h"][0] <= 160 || a.tariffs["3h"][0] > 220)) return false;
+    if (state.filter === "lux" && a.tariffs["3h"][0] <= 220) return false;
+        if (state.query) {
       var hay = (a.name + " " + a.desc.replace(/<[^>]+>/g,"")).toLowerCase();
       if (hay.indexOf(state.query) === -1) return false;
     }
@@ -591,9 +545,6 @@ $("#chips").addEventListener("click", function(e){
 $("#search").addEventListener("input", function(){
   state.query = this.value.trim().toLowerCase();
   renderCatalog();
-});
-$("#copySnippet").addEventListener("click", function(){
-  copyText($("#pySnippet").textContent, "Код для bot.py скопирован");
 });
 
 /* ---------- Старт ---------- */
