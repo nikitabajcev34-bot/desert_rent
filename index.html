@@ -302,7 +302,7 @@ var DURATIONS = [
 
 /* ---------- Telegram WebApp ---------- */
 var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
-var inTelegram = !!(tg && tg.initData);
+var inTelegram = !!(tg && (tg.initData || (tg.platform && tg.platform !== "unknown")));
 if (tg) { try { tg.ready(); tg.expand(); } catch(e){} }
 
 /* ---------- Состояние ---------- */
