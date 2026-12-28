@@ -201,6 +201,7 @@
     <div class="warn" id="demoNote" style="display:none">Демо-каталог: ниже аккаунты-примеры с примерными ценами и статусами. Владелец, замени их на свои в блоке CONFIG и поставь <code>demo: false</code> — эта плашка исчезнет.</div>
     <div class="tools">
       <input class="search" id="search" type="search" placeholder="Поиск: завоеватель, мифик, M416…" aria-label="Поиск по аккаунтам">
+      <div id="balBar" style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px;font-weight:800">💰 Баланс: <span id="balVal">—</span></div>
       <div style="display:flex;gap:8px;margin:0 0 14px">
         <a href="https://t.me/+UFxh1zCk6WwyMmUy" target="_blank" style="flex:1;text-align:center;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:12px;font-weight:800;text-decoration:none">📺 Все аккаунты</a>
         <a href="https://t.me/+sm9JSVRjvGg1ODI6" target="_blank" style="flex:1;text-align:center;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:12px;font-weight:800;text-decoration:none">⭐ Отзывы</a>
@@ -305,6 +306,13 @@ var inTelegram = !!(tg && tg.initData);
 if (tg) { try { tg.ready(); tg.expand(); } catch(e){} }
 
 /* ---------- Состояние ---------- */
+(function(){ var q=new URLSearchParams(location.search); var bal=q.get("bal");
+  document.addEventListener("DOMContentLoaded", function(){
+    var el=document.getElementById("balVal"); if(!el) return;
+    if(bal!==null && bal!==""){ var r=parseInt(bal,10)||0;
+      el.textContent=r.toLocaleString("ru-RU")+" ₽ / "+Math.round(r/2).toLocaleString("ru-RU")+" грн";
+    } else { el.textContent="открой магазин из бота, чтобы увидеть баланс"; }
+  }); })();
 var state = { filter:"all", query:"", orders:[], current:null, tariff:"3h" };
 var $ = function(s){ return document.querySelector(s); };
 
