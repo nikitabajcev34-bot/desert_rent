@@ -346,6 +346,25 @@ var EMBLEM = '<svg class="emblem" viewBox="0 0 64 64" fill="none" aria-hidden="t
   '<path d="M32 3 56 12v20c0 15-10 24-24 29C18 56 8 47 8 32V12L32 3z" fill="rgba(10,12,14,.55)" stroke="#f2a900" stroke-width="3"/>' +
   '<path d="M20 40l4-14 8 8 8-8 4 14H20z" fill="#f2a900"/><rect x="20" y="43" width="24" height="4" rx="2" fill="#f2a900"/></svg>';
 
+/* Занятость приходит от бота в ссылке: ?busy=1:1735689600,4:... */
+(function(){
+  var q = new URLSearchParams(location.search);
+  var busy = q.get("busy") || "";
+  busy.split(",").forEach(function(part){
+    var kv = part.split(":");
+    if (kv.length !== 2) return;
+    var acc = CONFIG.accounts.filter(function(a){ return String(a.id) === kv[0]; })[0];
+    var until = parseInt(kv[1], 10) * 1000;
+    if (acc && until > Date.now()) {
+      acc.busyMin = Math.ceil((until - Date.now()) / 60000);
+      var d = new Date(until);
+      var pad = function(n){ return (n < 10 ? "0" : "") + n; };
+      acc.busyUntilText = pad(d.getDate()) + "." + pad(d.getMonth()+1) + "." + d.getFullYear() +
+        " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+    }
+  });
+})();
+
 function filtered(){
   return CONFIG.accounts.filter(function(a){
     if (state.filter === "free" && a.busyMin > 0) return false;
@@ -373,7 +392,7 @@ function renderCatalog(){
       '<div class="card-art" style="--c1:' + a.c1 + ';--c2:' + a.c2 + '">' +
         EMBLEM +
         '<span class="status ' + (busy ? "busy" : "free") + '"><i></i>' +
-          (busy ? "Занят · " + busyText(a.busyMin) : "Свободен") + '</span>' +
+          (busy ? "Занят до " + a.busyUntilText : "Свободен") + '</span>' +
       '</div>' +
       '<div class="card-body">' +
         '<div class="card-name">' + esc(a.name) + '</div>' +
