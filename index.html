@@ -399,13 +399,22 @@ function renderCatalog(){
         '<div class="skins">' + a.desc + '</div>' +
         '<div class="card-foot">' +
           '<div class="price">от ' + money(a.tariffs["3h"][0]) + ' / ' + a.tariffs["3h"][1] + ' грн<small>за 3 часа</small></div>' +
-          '<button class="rent-btn" data-rent="' + a.id + '"' + (busy ? " disabled" : "") + '>' +
-            (busy ? "Занят" : "Арендовать") + '</button>' +
+          (busy
+            ? '<button class="rent-btn" data-watch="' + a.id + '">🔔 Сообщить</button>'
+            : '<button class="rent-btn" data-rent="' + a.id + '">Арендовать</button>') +
         '</div>' +
       '</div></article>';
   }).join("");
   grid.querySelectorAll("[data-rent]").forEach(function(btn){
     btn.addEventListener("click", function(){ openRent(+btn.getAttribute("data-rent")); });
+  });
+  grid.querySelectorAll("[data-watch]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if (inTelegram) {
+        try { tg.sendData(JSON.stringify({pay:"watch", account_id:+btn.getAttribute("data-watch")})); return; } catch(e){}
+      }
+      toast("Открой магазин из бота, чтобы подписаться");
+    });
   });
 }
 
