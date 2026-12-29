@@ -168,6 +168,41 @@
     background:#22272f;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px 20px;font-weight:700;font-size:14px;
     z-index:99;transition:transform .3s ease;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.5)}
   .toast.show{transform:translate(-50%,0)}
+
+  /* ---------- DESERT RENT premium ---------- */
+  body{background:radial-gradient(900px 500px at 80% -10%,rgba(242,169,0,.18),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(255,90,90,.10),transparent 60%),#0a0c0f}
+  .hero{min-height:380px;border-radius:0 0 32px 32px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+  .hero h1{background:linear-gradient(92deg,#fff 20%,#ffcf4d 55%,#f2a900 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero h1 span{color:transparent}
+  .hstat{border-color:rgba(242,169,0,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+  .tabs{position:sticky;top:10px;z-index:20}
+  .tabs-in{background:rgba(21,24,29,.82);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+  .tab{border-radius:13px;transition:.25s}
+  .tab.active{background:linear-gradient(135deg,#ffcf4d,#f2a900);color:#1a1200;box-shadow:0 6px 18px rgba(242,169,0,.4)}
+  .search{background:rgba(21,24,29,.9);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px 16px}
+  .search:focus{outline:none;border-color:#f2a900;box-shadow:0 0 0 3px rgba(242,169,0,.22)}
+  .chip{border-radius:999px;transition:.2s;border:1px solid rgba(255,255,255,.1)}
+  .chip.active{background:linear-gradient(135deg,#ffcf4d,#f2a900);color:#1a1200;border-color:transparent;box-shadow:0 6px 16px rgba(242,169,0,.35)}
+  .grid{gap:18px}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01)),#14171d;border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.45);transition:transform .25s,box-shadow .25s;animation:rise .5s both}
+  .card:active{transform:scale(.985)}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .card-art{position:relative}
+  .card-art img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .card-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,12,15,.75))}
+  .status{position:absolute;z-index:2;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);font-weight:800}
+  .card-name{font-family:Oswald,sans-serif;font-size:24px;letter-spacing:.02em}
+  .price{color:#ffcf4d;font-size:19px;font-weight:800}
+  .rent-btn{border:none;border-radius:15px;padding:13px 16px;font-weight:800;background:linear-gradient(135deg,#ffcf4d,#f2a900);color:#1a1200;box-shadow:0 8px 20px rgba(242,169,0,.35);transition:.2s}
+  .rent-btn:active{transform:scale(.97)}
+  .sheet{background:linear-gradient(180deg,#1c2028,#12151b);border:1px solid rgba(255,255,255,.1);border-radius:26px 26px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.6)}
+  .dur{border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);transition:.2s}
+  .dur.sel{border-color:#f2a900;background:rgba(242,169,0,.14);box-shadow:0 0 0 2px rgba(242,169,0,.25)}
+  .main-btn{border:none;border-radius:16px;padding:16px;font-weight:800;background:linear-gradient(135deg,#ffcf4d,#f2a900);color:#1a1200;box-shadow:0 10px 24px rgba(242,169,0,.4)}
+  .second-btn{border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text)}
+  .pay-method{border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
+  .support{border-radius:20px;border:1px solid rgba(242,169,0,.35);background:linear-gradient(135deg,rgba(242,169,0,.14),rgba(255,255,255,.02))}
+  #balBar{background:linear-gradient(135deg,rgba(242,169,0,.18),rgba(255,255,255,.03))!important;border-color:rgba(242,169,0,.4)!important;border-radius:16px!important}
 </style>
 </head>
 <body>
